@@ -1,0 +1,10 @@
+FLASHSPOT — Module Cinematic 7.9.31
+
+1. Copier flashspot-cinematic.mjs, flashspot-cinematic.d.mts et FlashspotCinematic.tsx dans un même dossier (ex. src/components/landing/cinematic/).
+2. Importer FlashspotCinematic et monter <FlashspotCinematic /> uniquement dans la branche ordinateur existante, après la narration « Mais les habitudes ont changé » et avant le tableau comparatif existant. Retirer uniquement l'ancienne scène des cartes de cette branche. Ne pas remplacer la route ni le Header.
+3. Le module gère aussi sa propre condition desktop >= 1200px + hover:hover + pointer:fine. Conserver les règles réelles de l'application pour tablette/mobile ; vérifier les limites de breakpoint.
+4. Le parent doit être pleine largeur, sans max-width ni padding, et sans ancêtre overflow:hidden/auto/scroll ou transform perturbant sticky. La scène a sa propre hauteur de défilement ; pas de second épinglage autour. Ne pas afficher le montage de références en background.
+5. Les images sont embarquées dans le code (data URI), aucune photo à téléverser, aucun CDN ni dépendance supplémentaire. Si CSP interdit data: pour img-src, extraire les assets en fichiers locaux et remplacer les URI ; ne pas assouplir globalement la CSP.
+6. Option : FLASHSPOT_HORIZON exporte le fond propre à appliquer UNIQUEMENT derrière le titre original sur ordinateur, dans son propre calque ; conserver la timeline d'origine et l'effacer avant les textes suivants. Le mode complete montre la reconstruction du titre et des textes issue du prototype, à réserver à un aperçu : ne pas utiliser en production par défaut car le code original de l'intro n'est pas disponible.
+7. Aucun formulaire, CTA ni tableau de démonstration n'est inclus. Conserver le véritable tableau et ses animations, renommer uniquement « Publicité traditionnelle » en « Affichage traditionnel » si nécessaire.
+8. Vérifier l'intégration dans le vrai projet (build, TypeScript, CSP, navigateur, défilement aller/retour et non-régression tablette/mobile). Ne pas publier avant validation. Le prototype n'est pas une validation du site.
